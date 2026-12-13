@@ -149,6 +149,7 @@ WHERE booking_status = 'unpaid'
   AND booking_date < DATEADD(DAY, -4, CAST(GETDATE() AS DATE));
 GO
 
+/
 -- Operation 6: Changing the status of an event to "cancelled"
 
 UPDATE Event
@@ -251,12 +252,10 @@ ORDER BY e.event_date, e.event_time;
       Query 6 asks for "dance performances", and the requirements say
       the association has concerts, theatre, dance and more. Without
       a type we can only search the event name for "dance".
-
 SELECT e.event_name, e.event_date, e.event_time, v.venue_name
 FROM Event e
 JOIN Venue v ON v.venue_id = e.venue_id
-
-WHERE e.event_type LIKE '%dance%'
+WHERE e.event_name LIKE '%dance%'
   AND e.event_date >= CAST(GETDATE() AS DATE)
   AND YEAR(e.event_date) = YEAR(GETDATE())
   AND e.isCancelled = 0
